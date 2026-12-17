@@ -35,6 +35,8 @@ RSYNC_API=(rsync -a --itemize-changes
 if [[ "$DRY_RUN" == 1 ]]; then
   paso "Archivos de la API que cambiarían (no se aplica nada)"
   "${RSYNC_API[@]}" --dry-run "$REPO_DIR/api/" "$API_DIR/"
+  paso "Migraciones SQL que se aplicarían (no se aplica nada)"
+  ls -1 "$REPO_DIR"/api/sql/*.sql 2>/dev/null || echo "(ninguna)"
   echo
   echo "Si aparece algo que se cambió a mano en el servidor y no está en GitHub, subilo antes: se pisa."
   echo "Dry-run terminado. Para deployar: /opt/deploy-vdp.sh"
@@ -48,8 +50,19 @@ tar -czf "$BACKUPS/$FECHA/api.tgz" -C "$API_DIR" --exclude=node_modules --exclud
 cp -a "$WEB_BUILD" "$BACKUPS/$FECHA/web-build"
 cp -a "$MOBILE_DIST" "$BACKUPS/$FECHA/mobile-dist"
 mysqldump --single-transaction --routines --triggers "$DB_NAME" | gzip > "$BACKUPS/$FECHA/$DB_NAME.sql.gz"
+if mysql -N -e "SHOW DATABASES LIKE '$DB_ARCHIVO'" | grep -q .; then
+  mysqldump --single-transaction "$DB_ARCHIVO" | gzip > "$BACKUPS/$FECHA/$DB_ARCHIVO.sql.gz"
+fi
 # Se conservan los últimos 5 backups
 ls -1dt "$BACKUPS"/*/ | tail -n +6 | xargs -r rm -rf
+
+# Las migraciones de api/sql/ se pueden correr varias veces (ver cada archivo)
+paso "Migraciones SQL"
+for sql in "$REPO_DIR"/api/sql/*.sql; do
+  [[ -e "$sql" ]] || continue
+  echo "$(basename "$sql")"
+  mysql "$DB_NAME" < "$sql"
+done
 
 paso "Compilando web"
 cd "$REPO_DIR/web"

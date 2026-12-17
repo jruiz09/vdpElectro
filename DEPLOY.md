@@ -30,9 +30,20 @@ Relevado el 2026-12-17 desde el servidor de producción. Antes de este relevamie
 - En el mismo servidor hay otras bases: `vdpelectrodomesticos_test`, `vdp_test`, `testvdp_270426` y `credielectro` (la antigua).
 - Hay un dump del 2026-12-17 en `db/vdpelectrodomesticos_prod.sql.gz` (**no se versiona: contiene datos de clientes**).
 
+### Archivo histórico
+
+- La base **`vdpelectrodomesticos_archivo`** guarda los créditos y ventas **finalizados, con todas las cuotas pagas y sin movimiento en los últimos 12 meses**, junto con sus cuotas y detalles. En la base viva queda lo abierto y lo del último año.
+- Lo mueve **`sp_archivar(12)`**, que la API ejecuta **los domingos a las 03:00** (`index_prod.js`). Cada ejecución queda registrada en `vdpelectrodomesticos_archivo.archivado_log`.
+- **Resumen Cliente**, **Análisis Clientes** y el **Informe de Ventas** (totales históricos) leen las vistas `hist_prestamos`, `hist_prestamodetalles`, `hist_ventas`, `hist_ventacuotas` y `hist_ventadetalles`, que unen la base viva y el archivo. Los puntajes y atrasos se siguen calculando con todo el historial.
+- El resto de las pantallas (créditos, ventas, generador, informes del año) usa solo la base viva.
+- Todo está definido en [api/sql/001_archivo.sql](api/sql/001_archivo.sql), que el deploy aplica cada vez.
+- **Frenos de seguridad:** el procedimiento no acepta conservar menos de 12 meses y no corre si las columnas del archivo no coinciden con las de la base viva. Si se agrega una columna a alguna de esas 5 tablas, hay que agregarla también en el archivo.
+- Para ejecutarlo a mano: `ssh vdp "mysql vdpelectrodomesticos_prod -e 'call sp_archivar(12)'"`.
+
 ### Tareas programadas
 
-- No hay crontab de sistema para la app. El cron está **dentro de la API** (`node-cron` en `index_prod.js`): de lunes a viernes, a las 12 y a las 15 h, envía un push con la cantidad de `pagos_cobradores` sin procesar.
+- Archivado semanal: ver arriba.
+- No hay crontab de sistema para la app. El cron de notificaciones está **dentro de la API** (`node-cron` en `index_prod.js`): de lunes a viernes, a las 12 y a las 15 h, envía un push con la cantidad de `pagos_cobradores` sin procesar.
 
 ### Variables de entorno (`api/.env`, no versionado)
 
@@ -68,12 +79,18 @@ Para volver a traer la base de producción:
 ssh vdp "mysqldump --single-transaction vdpelectrodomesticos_prod | gzip" > db/vdpelectrodomesticos_prod.sql.gz
 gunzip -c db/vdpelectrodomesticos_prod.sql.gz | "/c/Program Files/MySQL/MySQL Server 8.0/bin/mysql.exe" -u root vdpelectrodomesticos_prod
 "/c/Program Files/MySQL/MySQL Server 8.0/bin/mysql.exe" -u root vdpelectrodomesticos_prod -e "delete from pushsubscriptions"
+# el archivo: ssh vdp "mysqldump --single-transaction vdpelectrodomesticos_archivo | gzip" > db/vdpelectrodomesticos_archivo.sql.gz
 ```
+
+- Las vistas, procedimientos y triggers de la base se crearon con el usuario MySQL `dev`, que en local existe solo para eso, con permisos sobre `vdpelectrodomesticos_prod`. Si se reinstala MySQL, hay que volver a crearlo; si no, las vistas fallan con "The user specified as a definer ('dev'@'%') does not exist".
 
 ## Hallazgos y cosas a revisar
 
 - `prodappvdp.service` (servidor de desarrollo de CRA en el puerto 3005, que nginx no usaba): **detenido y deshabilitado el 2026-12-17**. El archivo de la unidad sigue en `/lib/systemd/system/`.
 - **MySQL escucha en `0.0.0.0:3306`**, y el `.env` de la API apunta a la IP pública en lugar de a localhost. Conviene restringirlo; se deja así por ahora.
+- **El usuario MySQL `dev` que usa la API tiene permisos globales** (`ALL` sobre `*.*`, incluidos `SUPER` y `FILE`), y MySQL acepta conexiones desde afuera.
+- **Las contraseñas de los usuarios se guardan en texto plano**.
+- **Hay fechas mal cargadas** en créditos y ventas (años 20, 22, 23, 24, 204, 224, 2014, 2054, 2062).
 - **Las rutas de la API no piden token**: solo `/usuarios/perfil` usa `checkAuth`, así que `/api/api/clientes`, por ejemplo, responde a cualquiera.
 - El log de PM2 `index-prod-out.log` pesa unos 500 MB y no rota: conviene instalar `pm2-logrotate`.
 - La API tiene credenciales de basic auth escritas en el código (`index_prod.js`), aunque no parece que se usen.

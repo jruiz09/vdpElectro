@@ -138,8 +138,8 @@ export const getResumenCliente = async (req, res) => {
         ELSE 'OK'
     END AS estado_credito
 
-FROM ventas v
-INNER JOIN ventacuotas vc 
+FROM hist_ventas v
+INNER JOIN hist_ventacuotas vc
     ON v.IdVenta = vc.IdVenta
 WHERE vc.Estado = 'Pago Completo'
 AND v.Cliente = :cliente
@@ -183,8 +183,8 @@ SELECT
         ELSE 'OK'
     END AS estado_credito
 
-FROM prestamos p
-INNER JOIN prestamodetalles pd 
+FROM hist_prestamos p
+INNER JOIN hist_prestamodetalles pd 
     ON p.IdPrestamo = pd.IdPrestamo
 WHERE pd.Estado = 'Pago Completo'
 AND p.Cliente = :cliente
@@ -223,8 +223,8 @@ GROUP BY p.Cliente, p.IdPrestamo, p.modalidad
         ELSE 'ATRASO'
     END AS estado_cuota
 
-FROM ventas v
-LEFT JOIN ventacuotas vc
+FROM hist_ventas v
+LEFT JOIN hist_ventacuotas vc
     ON v.IdVenta = vc.IdVenta
     AND vc.Estado = 'Pago Completo' 
 WHERE  v.Cliente = :cliente
@@ -253,8 +253,8 @@ SELECT
         ELSE 'ATRASO'
     END AS estado_cuota
 
-FROM prestamos p
-INNER JOIN prestamodetalles pd 
+FROM hist_prestamos p
+INNER JOIN hist_prestamodetalles pd 
     ON p.IdPrestamo = pd.IdPrestamo
 WHERE pd.Estado = 'Pago Completo'
 AND p.Cliente = :cliente
@@ -407,7 +407,7 @@ export const getClientesAnalytics = async (req, res) => {
               SUM(ImporteTotal) AS total_ventas,
               COUNT(*) AS cant_ventas,
               MAX(FechaAlta) AS ultima_venta
-          FROM ventas
+          FROM hist_ventas
           GROUP BY idCliente
       ) v ON v.idCliente = c.IdCliente
 
@@ -426,7 +426,7 @@ export const getClientesAnalytics = async (req, res) => {
                       ELSE 0
                   END
               ) AS prestamo_en_curso
-          FROM prestamos
+          FROM hist_prestamos
           GROUP BY idCliente
       ) p ON p.idCliente = c.IdCliente
 

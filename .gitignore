@@ -15,6 +15,7 @@ mobile/dist/
 db/
 *.sql
 *.sql.gz
+!api/sql/*.sql
 
 # varios
 *.log

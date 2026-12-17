@@ -103,6 +103,18 @@ cron.schedule("0 12,15 * * 1-5", async () => {
     console.error("Error en cron push:", err);
   }
 });
+// Archivado semanal (domingos 03:00): mueve a vdpelectrodomesticos_archivo los créditos y
+// ventas finalizados sin movimiento en los últimos 12 meses. Ver api/sql/001_archivo.sql.
+// Resumen y Análisis de clientes leen las vistas hist_*, que incluyen el archivo.
+cron.schedule("0 3 * * 0", async () => {
+  try {
+    const [resultado] = await db.query("CALL sp_archivar(12)", { type: QueryTypes.RAW });
+    console.log("🗄️ Archivado semanal:", JSON.stringify(resultado));
+  } catch (err) {
+    console.error("Error en archivado semanal:", err);
+  }
+}, { timezone: "America/Argentina/Buenos_Aires" });
+
 //app.use("/api/productos", productoRouter)
 app.use("/api/clientes", clienteRouter)
 app.use("/api/prestamos", prestamosRouter)

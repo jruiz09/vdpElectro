@@ -83,7 +83,7 @@ console.log("DetalleVentas:", detallesVentas)
         <Row>
           <Col>
             <Card>
-              <Card.Header style={{ background: "#005187", color: "white" }}><h5>Prestamos de la semana</h5></Card.Header>
+              <Card.Header style={{ background: "#005187", color: "white" }}><h5>Productos de la semana</h5></Card.Header>
               <Card.Body>
                 <div className="row">
 

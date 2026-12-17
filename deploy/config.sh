@@ -7,6 +7,7 @@ MOBILE_DIST="/opt/produccion/mobile/dist"
 PM2_API="index_prod"
 BACKUPS="/opt/backups"
 DB_NAME="vdpelectrodomesticos_prod"
+DB_ARCHIVO="vdpelectrodomesticos_archivo"
 # Ruta protegida: sin token, la API responde {"msq":"token no valido"}
 URL_CHEQUEO="https://vdpelectro.com.ar/api/api/usuarios/perfil"
 TEXTO_CHEQUEO="token no valido"
