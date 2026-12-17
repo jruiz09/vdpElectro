@@ -1,4 +1,4 @@
-import axios from "axios";
+import api from "../api/api";
 
 const VAPID_PUBLIC_KEY = "BKx7ftYwWfOdKUHoSwcUigpmly7f8-e1FA8-To2xteIgdfNbRY0ms4iNlCciNlEB-svGOA2Wq5Qguwo7wht_Wqc";
 
@@ -29,7 +29,7 @@ export const suscribirseAPush = async (cobradorId) => {
       applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY),
     });
 
-    await axios.post("https://vdpelectro.com.ar/api/api/push/suscribir", {
+    await api.post("/api/push/suscribir", {
       cobradorId,
       subscription,
     });

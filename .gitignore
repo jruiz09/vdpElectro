@@ -9,6 +9,7 @@ mobile/dist/
 .env
 .env.*
 !.env.example
+!.env.development
 
 # datos de producción (contienen datos de clientes)
 db/

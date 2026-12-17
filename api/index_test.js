@@ -38,7 +38,8 @@ app.use(cors({
     'http://localhost:3005',
     'https://vdpelectro.com.ar',  
     'https://mobile.vdpelectro.com.ar',
-    'http://localhost:5173'
+    'http://localhost:5173',
+    'http://localhost:5180'
   ],
   credentials: true
 }));

@@ -44,13 +44,31 @@ Con `/opt/deploy-vdp.sh` en el servidor: baja `main` de GitHub, hace backup, com
 
 ## Desarrollo local
 
+Desde la raíz del repo:
+
 ```bash
-cd api && npm install && node index_test.js   # usa .env (apuntar a una base local)
-cd web && npm install && npm start            # CRA dev server
-cd mobile && npm install && npm run dev       # Vite, puerto 5173
+npm run setup   # la primera vez: instala las dependencias de las 3 apps
+npm run dev     # levanta todo junto (Ctrl+C corta las 3)
 ```
 
-Para restaurar la base en local: `gunzip -c db/vdpelectrodomesticos_prod.sql.gz | mysql -u root -p vdpelectrodomesticos_prod`.
+| App | URL local | Qué corre |
+|---|---|---|
+| API | http://localhost:3001 | `nodemon index_test.js` (se reinicia sola al guardar) |
+| Web | http://localhost:3005 | CRA dev server (`web/.env.development` fija el puerto) |
+| Mobile | http://localhost:5180 | Vite (puerto fijo para no chocar con otros proyectos en el 5173) |
+
+- **URL de la API:** en desarrollo, web y mobile usan la API local; `npm run build` usa la de producción. Se puede forzar otra con `REACT_APP_API_URL` en `web/.env.development.local` o con `VITE_API_URL` en `mobile/.env.development.local`.
+- **Base:** `api/.env` apunta al MySQL local (root sin contraseña, base `vdpelectrodomesticos_prod`). El `.env` de producción está guardado como `api/.env.production`. Ninguno de los dos se versiona.
+- **Push:** en la base local se vació `pushsubscriptions`, para que el cron de la API local no mande notificaciones a los celulares reales. Si se vuelve a restaurar la base, hay que vaciarla de nuevo.
+- **CORS:** la de la API local está en `index_test.js`; la de producción, en `index_prod.js`.
+
+Para volver a traer la base de producción:
+
+```bash
+ssh vdp "mysqldump --single-transaction vdpelectrodomesticos_prod | gzip" > db/vdpelectrodomesticos_prod.sql.gz
+gunzip -c db/vdpelectrodomesticos_prod.sql.gz | "/c/Program Files/MySQL/MySQL Server 8.0/bin/mysql.exe" -u root vdpelectrodomesticos_prod
+"/c/Program Files/MySQL/MySQL Server 8.0/bin/mysql.exe" -u root vdpelectrodomesticos_prod -e "delete from pushsubscriptions"
+```
 
 ## Hallazgos y cosas a revisar
 

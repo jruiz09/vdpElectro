@@ -1,0 +1,12 @@
+{
+  "name": "vdp-electro",
+  "private": true,
+  "description": "Desarrollo local: API (3001), web (3005) y mobile (5180)",
+  "scripts": {
+    "setup": "npm install && npm ci --prefix api && npm ci --prefix web && npm ci --prefix mobile",
+    "dev": "concurrently -k -n api,web,mobile -c blue,green,magenta \"npm run dev --prefix api\" \"npm start --prefix web\" \"npm run dev --prefix mobile\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
