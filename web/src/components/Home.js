@@ -93,7 +93,7 @@ console.log("DetalleVentas:", detallesVentas)
                         <div className="row no-gutters align-items-center">
                           <div className="col mr-2">
                             <div className="text-xs font-weight-bold text-primary text-uppercase mb-1">
-                              Prestamos</div>
+                              Productos</div>
                             <div className="h5 mb-0 font-weight-bold text-gray-800">{Number(cantidadPrestamos)}</div>
                           </div>
                           <div className="col-auto">
@@ -246,11 +246,11 @@ console.log("DetalleVentas:", detallesVentas)
               <Table responsive striped size="sm">
                                                     <thead>
                                                         <tr>
-                                                            <th>ID Credito</th>
+                                                            <th>ID Producto</th>
                                                             <th>Cliente</th>
                                                             <th>Modalidad</th>
                                                             <th>Cuotas</th>
-                                                            <th>Importe Credito</th>
+                                                            <th>Importe Producto</th>
                                                             <th>Importe Total</th>
                                                         </tr>
                                                     </thead>
