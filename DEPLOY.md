@@ -1,0 +1,65 @@
+# VDP Electrodomésticos: cómo está desplegado
+
+Relevado el 2026-12-17 desde el servidor de producción. Antes de este relevamiento el código no estaba en git.
+
+## Servidor
+
+- VPS Ubuntu 22.04 (`vps-3276077-x.dattaweb.com`).
+- Acceso: alias SSH local `ssh vdp` (host, puerto, usuario y clave en `~/.ssh/config`).
+- Node 22 LTS (NodeSource; actualizado desde 18.17.1 el 2026-12-17), PM2, nginx, MySQL, Postfix y certbot (Let's Encrypt).
+- Repositorio: https://github.com/jruiz09/vdpElectro
+
+## Componentes
+
+| Carpeta local | En el servidor | Qué es | Cómo corre |
+|---|---|---|---|
+| `api/` | `/opt/produccion/api_prod` | API Express + Sequelize (MySQL), JWT, web-push, node-cron | PM2, proceso `index_prod` (`index_prod.js`), puerto **3001** |
+| `web/` | `/opt/produccion/vdpelectrodomesticos_prod` | Frontend React (Create React App): sistema de gestión (clientes, préstamos, ventas, cuotas, gastos) | nginx sirve el directorio estático `build/` |
+| `mobile/` | `/opt/produccion/mobile` | PWA "VDP Cobranzas" (Vite + React 19 + MUI) para los cobradores | nginx sirve el directorio estático `dist/` |
+
+### Dominios (nginx: `infra/nginx-vdpelectro.conf`)
+
+- `https://vdpelectro.com.ar`: sirve `web/build`. `/api/` hace de proxy a `localhost:3001/`.
+  - Por eso los frontends llaman a `https://vdpelectro.com.ar/api/api/...` (el primer `/api` lo quita nginx y el segundo es el prefijo de las rutas de Express).
+- `https://mobile.vdpelectro.com.ar`: sirve `mobile/dist`.
+- Certificados de Let's Encrypt, que certbot renueva solo (`/etc/cron.d/certbot`).
+
+### Base de datos
+
+- MySQL local. La base de producción es **`vdpelectrodomesticos_prod`** (unos 7 MB).
+- En el mismo servidor hay otras bases: `vdpelectrodomesticos_test`, `vdp_test`, `testvdp_270426` y `credielectro` (la antigua).
+- Hay un dump del 2026-12-17 en `db/vdpelectrodomesticos_prod.sql.gz` (**no se versiona: contiene datos de clientes**).
+
+### Tareas programadas
+
+- No hay crontab de sistema para la app. El cron está **dentro de la API** (`node-cron` en `index_prod.js`): de lunes a viernes, a las 12 y a las 15 h, envía un push con la cantidad de `pagos_cobradores` sin procesar.
+
+### Variables de entorno (`api/.env`, no versionado)
+
+`MYSQL_HOST`, `MYSQL_DB_NAME`, `MYSQL_USER`, `MYSQL_PASSWORD`, `JWT_SECRET`, `PORT`, `FRONTEND_URL`, `EMAIL_USER`, `EMAIL_PASS`, `EMAIL_HOST`, `EMAIL_PORT`, `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`.
+
+## Cómo desplegar
+
+Con `/opt/deploy-vdp.sh` en el servidor: baja `main` de GitHub, hace backup, compila y publica. Ver [deploy/README.md](deploy/README.md).
+
+## Desarrollo local
+
+```bash
+cd api && npm install && node index_test.js   # usa .env (apuntar a una base local)
+cd web && npm install && npm start            # CRA dev server
+cd mobile && npm install && npm run dev       # Vite, puerto 5173
+```
+
+Para restaurar la base en local: `gunzip -c db/vdpelectrodomesticos_prod.sql.gz | mysql -u root -p vdpelectrodomesticos_prod`.
+
+## Hallazgos y cosas a revisar
+
+- `prodappvdp.service` (servidor de desarrollo de CRA en el puerto 3005, que nginx no usaba): **detenido y deshabilitado el 2026-12-17**. El archivo de la unidad sigue en `/lib/systemd/system/`.
+- **MySQL escucha en `0.0.0.0:3306`**, y el `.env` de la API apunta a la IP pública en lugar de a localhost. Conviene restringirlo; se deja así por ahora.
+- **Las rutas de la API no piden token**: solo `/usuarios/perfil` usa `checkAuth`, así que `/api/api/clientes`, por ejemplo, responde a cualquiera.
+- El log de PM2 `index-prod-out.log` pesa unos 500 MB y no rota: conviene instalar `pm2-logrotate`.
+- La API tiene credenciales de basic auth escritas en el código (`index_prod.js`), aunque no parece que se usen.
+- `api_prod/mobile/` es una copia vieja de la PWA (enero de 2026) y no se descargó. La versión vigente es `/opt/produccion/mobile`.
+- `index_prod.js` e `index_test.js` son casi iguales, y también hay archivos `bkp*.js` y `.env.bak`.
+- El vhost `vps-3276077-x.dattaweb.com` hace de proxy al puerto 3000, donde no hay nada escuchando.
+- Carpetas antiguas en `/opt` (2023): `api`, `api_test`, `credielectro`, `reactapp`, `vdpelectrodomesticos_test`, `bkpProd20062023`, `ejemplopwa`, `testvite`. No se descargaron.

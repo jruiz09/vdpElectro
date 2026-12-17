@@ -1,0 +1,13 @@
+# /lib/systemd/system/prodappvdp.service
+[Unit]
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/produccion/vdpelectrodomesticos_prod
+ExecStart=/usr/bin/npm start
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

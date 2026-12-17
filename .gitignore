@@ -1,0 +1,20 @@
+# dependencias
+node_modules/
+
+# builds (se regeneran con npm run build)
+web/build/
+mobile/dist/
+
+# secretos
+.env
+.env.*
+!.env.example
+
+# datos de producción (contienen datos de clientes)
+db/
+*.sql
+*.sql.gz
+
+# varios
+*.log
+.DS_Store
