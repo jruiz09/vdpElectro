@@ -240,7 +240,7 @@ console.log("DetalleVentas:", detallesVentas)
 <Row>
   <Col>
 <Card>
-              <Card.Header style={{ background: "#005187", color: "white" }}><h5>Detalle Créditos Semanal</h5></Card.Header>
+              <Card.Header style={{ background: "#005187", color: "white" }}><h5>Detalle Productos Semanal</h5></Card.Header>
               <Card.Body>
 
               <Table responsive striped size="sm">
