@@ -108,14 +108,14 @@ const DetallePrestamo = () => {
         <div>
             <br></br>
         <Card style={ContainerStyle} >
-      <Card.Header style={{ background: "#005187", color:"white"}}><h3>Crédito Cabecera</h3></Card.Header>  
+      <Card.Header style={{ background: "#005187", color:"white"}}><h3>Producto Cabecera</h3></Card.Header>  
       <Card.Body>
             
             {prestamos.map((item) =>
 
             <Card>
                 
-      <Card.Header as="h5" style={{ background: "#74a7e4", color: "white"}}>Crédito N° {item.IdPrestamo} Cliente: {item.Cliente} Fecha: {formatearFecha(item.FechaAlta)} Medio Pago:  {item.medioPago == 'TR' && "Transferencia"} {item.medioPago == 'EF' && "Efectivo"} </Card.Header>
+      <Card.Header as="h5" style={{ background: "#74a7e4", color: "white"}}>Producto N° {item.IdPrestamo} Cliente: {item.Cliente} Fecha: {formatearFecha(item.FechaAlta)} Medio Pago:  {item.medioPago == 'TR' && "Transferencia"} {item.medioPago == 'EF' && "Efectivo"} </Card.Header>
       <Card.Body>   
         <Card.Title>Modalidad {item.Modalidad == '7' && "Semanal"} {item.Modalidad == '31' && "Mensual"} {item.Modalidad == '1' && "Diario"}{item.Modalidad == '15' && "Quincenal"} por un Importe Total de {item.importeTotal}$ a pagar en {item.CantCuotas} Cuotas de {item.ImporteCuota} </Card.Title>
         <Card.Text>
@@ -134,7 +134,7 @@ const DetallePrestamo = () => {
                 
             <br></br>
             <Card style={ContainerStyle} >
-      <Card.Header style={{ background: "#005187", color:"white"}}><h3>Crédito Detalle</h3></Card.Header>  
+      <Card.Header style={{ background: "#005187", color:"white"}}><h3>Producto Detalle</h3></Card.Header>  
       <Card.Body>
             <br></br>
 
@@ -143,7 +143,7 @@ const DetallePrestamo = () => {
                     <tr>
                         <th>Reg Pago</th>
                         <th>Modif. Fecha Pago</th>
-                        <th>N° Prestamo</th>
+                        <th>N° Producto</th>
                         <th>Cuota</th>
                         <th>Estado</th>
                         <th>Cuota Original</th>

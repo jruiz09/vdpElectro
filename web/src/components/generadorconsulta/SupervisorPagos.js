@@ -1,3 +1,4 @@
+import { etiquetaTipo } from '../utils/etiquetas';
 import React, { useEffect, useState } from "react";
 import {
   Card,
@@ -57,7 +58,7 @@ const SupervisorPagos = () => {
               timeZone: "UTC",
             })
           : "",
-        Tipo: p.tipo,
+        Tipo: etiquetaTipo(p.tipo),
         Número: p.numero,
         Cuota: p.cuota,
         Cliente: p.cliente,
@@ -644,7 +645,7 @@ const SupervisorPagos = () => {
     : "-"}
 </td>
 
-                    <td>{p.tipo}</td>
+                    <td>{etiquetaTipo(p.tipo)}</td>
                     <td>{p.numero}</td>
                     <td>{p.cuota}</td>
                     <td>{p.cliente}</td>

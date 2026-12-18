@@ -41,7 +41,7 @@ const data_inicio_bar2 = {
   labels: ['Sin resultados'],
   datasets: [
     {
-      label: 'Cantidad Prestamos',
+      label: 'Cantidad Productos',
       data: [0],
       backgroundColor:  'rgba(255, 99, 132, 0.2)',
     },
@@ -155,7 +155,7 @@ export default function GananciaReal(){
               <div className="row no-gutters align-items-center">
                 <div className="col mr-2">
                   <div className="text-xs font-weight-bold text-primary text-uppercase mb-1">
-                    Cantidad créditos finalizados mes actual</div>
+                    Cantidad productos finalizados mes actual</div>
                   <div className="h5 mb-0 font-weight-bold text-gray-800">{formatearNumero(Number(cantCreditos))}</div>
                 </div>
                 <div className="col-auto">
@@ -171,7 +171,7 @@ export default function GananciaReal(){
               <div className="row no-gutters align-items-center">
                 <div className="col mr-2">
                   <div className="text-xs font-weight-bold text-primary text-uppercase mb-1">
-                    Ganancia real créditos mes actual</div>
+                    Ganancia real productos mes actual</div>
                   <div className="h5 mb-0 font-weight-bold text-gray-800">${formatearNumero(Number(gananciaCreditos))}</div>
                 </div>
                 <div className="col-auto">
@@ -217,7 +217,7 @@ export default function GananciaReal(){
           <div className="col-xl-8 col-lg-7">
           <div className="card shadow mb-4">
             <div className="card-header py-3 d-flex flex-row align-items-center justify-content-between bg-primary">
-              <h6 className="m-0 font-weight-bold text-white">Ganancia real créditos por mes</h6>
+              <h6 className="m-0 font-weight-bold text-white">Ganancia real productos por mes</h6>
 
             </div>
             <div className="card-body">

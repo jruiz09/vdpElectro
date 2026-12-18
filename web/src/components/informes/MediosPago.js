@@ -105,7 +105,7 @@ const MediosPago = () => {
         labels: tipoventa4.map((data) => data.Mes),
         datasets: [
           {
-            label: 'Importe Creditos Transferencia',
+            label: 'Importe Productos Transferencia',
             data: tipoventa4.map((data) => data.Importe),
             backgroundColor: 'rgba(53, 162, 235, 0.5)',
           }
@@ -123,7 +123,7 @@ const MediosPago = () => {
         labels: tipocredi.map((data) => data.Mes),
         datasets: [
           {
-            label: 'Importe Creditos Efectivo',
+            label: 'Importe Productos Efectivo',
             data: tipocredi.map((data) => data.Importe),
             backgroundColor: 'rgba(53, 162, 235, 0.5)',
           }
@@ -196,7 +196,7 @@ const MediosPago = () => {
                 <div className="col-xl-6 col-lg-7">
           <div className="card shadow mb-4">
             <div className="card-header py-3 d-flex flex-row align-items-center justify-content-between bg-primary">
-              <h6 className="m-0 font-weight-bold text-white">Medios de Pago Créditos Efectivo</h6>
+              <h6 className="m-0 font-weight-bold text-white">Medios de Pago Productos Efectivo</h6>
 
             </div>
             <div className="card-body " >
@@ -212,7 +212,7 @@ const MediosPago = () => {
         <div className="col-xl-6 col-lg-5">
           <div className="card shadow mb-4">
             <div className="card-header py-3 d-flex flex-row align-items-center justify-content-between bg-primary">
-              <h6 className="m-0 font-weight-bold text-white">Medios de Pago Créditos Transferencia</h6>
+              <h6 className="m-0 font-weight-bold text-white">Medios de Pago Productos Transferencia</h6>
 
             </div>
             <div className="card-body " >

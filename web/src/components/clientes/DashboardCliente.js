@@ -1,3 +1,4 @@
+import { etiquetaTipo } from '../utils/etiquetas';
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { Card, Form, Table, Button, Spinner } from "react-bootstrap";
@@ -290,7 +291,7 @@ const clientesFiltrados = clientes.filter((c) =>
                   .map((r) => (
                     <React.Fragment key={r.IdPrestamo}>
                       <tr>
-                        <td>{r.tipo_operacion}</td>
+                        <td>{etiquetaTipo(r.tipo_operacion)}</td>
                         <td>{r.IdPrestamo}</td>
                         <td>{getModalidad(r.modalidad)}</td>
 

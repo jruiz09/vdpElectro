@@ -165,7 +165,7 @@ const ClientesAnalytics = () => {
     </h5>
 
     <p className="text-center text-muted">
-      La clasificación se basa en los días desde la última compra o préstamo
+      La clasificación se basa en los días desde la última compra o producto
     </p>
 
     <div className="row text-center mt-3">

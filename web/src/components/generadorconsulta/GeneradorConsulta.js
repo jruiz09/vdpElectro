@@ -1,3 +1,4 @@
+import { etiquetaTipo } from '../utils/etiquetas';
 import React, { useState, useMemo } from "react";
 import {
   Card,
@@ -127,7 +128,7 @@ const GeneradorDeConsulta = () => {
     const data = resultadosOrdenados.map((r) => ({
       "Fecha de Pago": formatearFecha(r.fechaPago),
       "Fecha de Vencimiento": formatearFecha(r.fechaVencimiento),
-      Tipo: r.tipo,
+      Tipo: etiquetaTipo(r.tipo),
       Número: r.numero,
       Cuota: r.cuota,
       Cliente: r.cliente,
@@ -205,8 +206,8 @@ const GeneradorDeConsulta = () => {
             <Col md={3}>
               <Form.Label>Tipo</Form.Label>
               <Form.Select value={tipo} onChange={(e) => setTipo(e.target.value)}>
-                <option value="">Créditos + Ventas</option>
-                <option value="prestamo">Créditos</option>
+                <option value="">Productos + Ventas</option>
+                <option value="prestamo">Productos</option>
                 <option value="venta">Ventas</option>
               </Form.Select>
             </Col>
@@ -289,7 +290,7 @@ const GeneradorDeConsulta = () => {
                     <tr key={r.idCuota}>
                       <td>{formatearFecha(r.fechaPago)}</td>
                       <td>{formatearFecha(r.fechaVencimiento)}</td>
-                      <td>{r.tipo}</td>
+                      <td>{etiquetaTipo(r.tipo)}</td>
                       <td>{r.numero}</td>
                       <td>{r.cuota}</td>
                       <td>{r.cliente}</td>

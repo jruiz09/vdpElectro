@@ -83,7 +83,7 @@ const PrestamosFinalizados = () => {
 
         <br></br>
         <Card style={ContainerStyle} >
-          <Card.Header style={{ background: "#005187", color: "white" }}><h3>Historial Créditos</h3></Card.Header>
+          <Card.Header style={{ background: "#005187", color: "white" }}><h3>Historial Productos</h3></Card.Header>
           <Card.Body>
             <Row className="align-items-end">
               <Col sm={2}>
@@ -137,7 +137,7 @@ const PrestamosFinalizados = () => {
               <InputGroup.Text><Search /></InputGroup.Text>
               <FloatingLabel
                 controlId="floatingInput"
-                label="Busqueda por Cliente, Estado o N° de Prestamo"
+                label="Busqueda por Cliente, Estado o N° de Producto"
               >
                 <Form.Control value={search} onChange={searcher} type="text" />
               </FloatingLabel>
@@ -147,11 +147,11 @@ const PrestamosFinalizados = () => {
               <thead>
                 <tr style={{ background: "#5589c4", color: "white" }}>
              
-                  <th>N° Crédito</th>
+                  <th>N° Producto</th>
                   <th>Cliente</th>
                   <th>Modalidad</th>
                   <th>Tasa Interes</th>
-                  <th>Importe Credito</th>
+                  <th>Importe Producto</th>
                   <th>Cantidad de Cuotas</th>
                   <th>Importe de Cuota</th>
                   <th>Total Financiado</th>
@@ -194,7 +194,7 @@ const PrestamosFinalizados = () => {
               currentPage={currentPage}
               setCurrentPage={setCurrentPage}
             />
-            <ExportExcel excelData={prestamos} fileName={"Historico Prestamos"} />
+            <ExportExcel excelData={prestamos} fileName={"Historico Productos"} />
           </Card.Body>
         </Card>
       </Container>

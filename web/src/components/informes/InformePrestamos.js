@@ -41,7 +41,7 @@ const data_inicio_bar2 = {
   labels: ['Sin resultados'],
   datasets: [
     {
-      label: 'Cantidad Prestamos',
+      label: 'Cantidad Productos',
       data: [0],
       backgroundColor:  'rgba(255, 99, 132, 0.2)',
     },
@@ -104,7 +104,7 @@ const InformePrestamos = () => {
     labels: dataBarra.map((data) => data.Mes),
     datasets: [
       {
-        label: 'Cantidad de prestamos por mes',
+        label: 'Cantidad de productos por mes',
         data: dataBarra.map((data) => data.CantPrestamos),
         backgroundColor:  'rgba(255, 99, 132, 0.2)',
       },
@@ -145,7 +145,7 @@ const InformePrestamos = () => {
               <div className="row no-gutters align-items-center">
                 <div className="col mr-2">
                   <div className="text-xs font-weight-bold text-primary text-uppercase mb-1">
-                    Cantidad de Prestamos Activos</div>
+                    Cantidad de Productos Activos</div>
                   <div className="h5 mb-0 font-weight-bold text-gray-800">{formatearNumero(Number(cantidadPrestamos))}</div>
                 </div>
                 <div className="col-auto">
@@ -226,7 +226,7 @@ const InformePrestamos = () => {
         <div className="col-xl-4 col-lg-5">
           <div className="card shadow mb-4">
             <div className="card-header py-3 d-flex flex-row align-items-center justify-content-between bg-primary">
-              <h6 className="m-0 font-weight-bold text-white">Cantidad Prestamos por mes</h6>
+              <h6 className="m-0 font-weight-bold text-white">Cantidad Productos por mes</h6>
 
             </div>
             <div className="card-body">

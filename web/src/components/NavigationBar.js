@@ -40,19 +40,19 @@ const NavigationBar = () => {
             <LinkContainer to="Gastos">
                 <Nav.Link>Gastos</Nav.Link>
             </LinkContainer>      
-            <NavDropdown title="Créditos" id="basic-nav-dropdown">
+            <NavDropdown title="Gestión Productos" id="basic-nav-dropdown">
             <LinkContainer to="NuevoPrestamo">
-            <NavDropdown.Item>Nuevo Crédito</NavDropdown.Item>
+            <NavDropdown.Item>Nuevo Producto</NavDropdown.Item>
             </LinkContainer>
             <LinkContainer to="PrestamosActivos">
-            <NavDropdown.Item>Créditos Activos</NavDropdown.Item>
+            <NavDropdown.Item>Productos Activos</NavDropdown.Item>
             </LinkContainer>
        
             <LinkContainer to="ProximosVencimientos">
             <NavDropdown.Item>Proximos Vencimientos</NavDropdown.Item>
             </LinkContainer> 
             <LinkContainer to="PrestamosFinalizados">
-            <NavDropdown.Item>Historial Crédito</NavDropdown.Item>
+            <NavDropdown.Item>Historial Productos</NavDropdown.Item>
             </LinkContainer>
             </NavDropdown>
             <LinkContainer to="Productos">
@@ -79,7 +79,7 @@ const NavigationBar = () => {
             <NavDropdown.Item>Informe Gastos</NavDropdown.Item>
             </LinkContainer>
             <LinkContainer to="InformePrestamos">
-            <NavDropdown.Item>Informe Créditos</NavDropdown.Item>
+            <NavDropdown.Item>Informe Productos</NavDropdown.Item>
             </LinkContainer>
             <LinkContainer to="InformeVentas">
             <NavDropdown.Item>Informe Ventas</NavDropdown.Item>

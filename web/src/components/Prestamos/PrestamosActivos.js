@@ -72,8 +72,8 @@ const EliminarPrestamo = (data) => {
 
   
   swal({
-    title: "Deseas eliminar el Crédito?",
-    text: "Se eliminara el crédito N°"+data.IdPrestamo+" del cliente "+data.Cliente+"",
+    title: "Deseas eliminar el Producto?",
+    text: "Se eliminara el producto N°"+data.IdPrestamo+" del cliente "+data.Cliente+"",
     icon: "warning",
     buttons: true,
     dangerMode: true,
@@ -84,7 +84,7 @@ const EliminarPrestamo = (data) => {
       .then(response => {
         const result = response.data;
         console.log(result)
-        swal("Prestamo "+data.IdPrestamo+ " Eliminado Correctamente!", {
+        swal("Producto "+data.IdPrestamo+ " Eliminado Correctamente!", {
           icon: "success",
         })
         getPrestamo()
@@ -97,7 +97,7 @@ const EliminarPrestamo = (data) => {
       })
       ;
     } else {
-      swal("", "No se eliminará el Crédito!", "info");
+      swal("", "No se eliminará el Producto!", "info");
     }
   });
 
@@ -108,7 +108,7 @@ const EliminarPrestamo = (data) => {
         <Container>
     <br></br>
     <Card style={ContainerStyle} >
-      <Card.Header style={{ background: "#005187", color:"white"}}><h3>Créditos Activos</h3></Card.Header>  
+      <Card.Header style={{ background: "#005187", color:"white"}}><h3>Productos Activos</h3></Card.Header>  
       <Card.Body>
     <Button  variant="success"
 style={{
@@ -125,7 +125,7 @@ onClick={() => NuevoPrestamo()}
               <InputGroup.Text><Search/></InputGroup.Text>
               <FloatingLabel
                 controlId="floatingInput"
-                label="Busqueda por Cliente, Estado o N° de Prestamo"
+                label="Busqueda por Cliente, Estado o N° de Producto"
               >
                 <Form.Control value={search} onChange={searcher} type="text" />
               </FloatingLabel>
@@ -136,11 +136,11 @@ onClick={() => NuevoPrestamo()}
                             <thead>
                                 <tr style={{ background: "#5589c4", color: "white"}}>
                                 <th>Acción</th>
-                                    <th>N° Crédito</th>
+                                    <th>N° Producto</th>
                                     <th>Cliente</th>
                                     <th>Modalidad</th>
                                     <th>Interes</th>
-                                    <th>Importe Credito</th>
+                                    <th>Importe Producto</th>
                                     <th>Cantidad de Cuotas</th>
                                     <th>Cuotas Pagas</th>
                                     <th>Cuota</th>

@@ -146,9 +146,9 @@ const NuevoPrestamo = () => {
 
     console.log(PostPrestamo);
     swal({
-      title: "Deseas Crear el prestamo?",
+      title: "Deseas Crear el producto?",
       text:
-        "Se creará un prestamo al cliente " +
+        "Se creará un producto al cliente " +
         Cliente +
         " por un importe de $" +
         importeTotal +
@@ -170,7 +170,7 @@ const NuevoPrestamo = () => {
             navigate("DetallePrestamo/" + response.data.Prestamo.IdPrestamo);
             console.log("Detalle Post: ", PostPrestamo);
             swal(
-              "Prestamo " +
+              "Producto " +
                 response.data.Prestamo.IdPrestamo +
                 " Creado Correctamente!",
               {
@@ -184,7 +184,7 @@ const NuevoPrestamo = () => {
             console.log(PostPrestamo);
           });
       } else {
-        swal("No se generará el Prestamo!");
+        swal("No se generará el Producto!");
       }
     });
   };
@@ -219,7 +219,7 @@ const NuevoPrestamo = () => {
       <br></br>
       <Card style={ContainerStyle}>
         <Card.Header style={{ background: "#5589c4", color: "white" }}>
-          <h3>Nuevo Crédito</h3>
+          <h3>Nuevo Producto</h3>
         </Card.Header>
         <Card.Body>
           <Form>
@@ -271,12 +271,12 @@ const NuevoPrestamo = () => {
                   <InputGroup.Text>$</InputGroup.Text>
                   <FloatingLabel
                     controlId="floatingInput"
-                    label="Importe Credito"
+                    label="Importe Producto"
                   >
                     <Form.Control
                       type="number"
                       name="importecredito"
-                      placeholder="Ingresar el importe del credito"
+                      placeholder="Ingresar el importe del producto"
                       onChange={handleChange}
                       min="1"
                       ref={importecredito}
@@ -384,7 +384,7 @@ const NuevoPrestamo = () => {
                 size="lg"
                 onClick={() => NuevoPrestamo()}
               >
-                Generar Prestamo
+                Generar Producto
               </Button>
             </div>
             <br></br>

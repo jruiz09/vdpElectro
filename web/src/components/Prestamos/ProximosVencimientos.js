@@ -122,7 +122,7 @@ const ProximosVencimientos = () => {
                                                         <tr>
                                                             <th>Fecha Vencimiento</th>
                                                             <th>Estado</th>
-                                                            <th>N° Crédito</th>
+                                                            <th>N° Producto</th>
                                                             <th>Cliente</th>
                                                             <th>Cuota</th>
                                                             <th>Cuota Con Interes</th>
